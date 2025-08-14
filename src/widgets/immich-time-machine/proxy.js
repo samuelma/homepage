@@ -11,13 +11,21 @@ export default async function immichTimeMachineProxy(req, res) {
   if (!widget || !widgets[widget.type]?.api) return res.status(400).json({ error: "Invalid widget configuration" });
 
   const url = new URL(formatApiCall(widgets[widget.type].api, { endpoint, ...widget }));
+  // Ensure body is a string when forwarding
+  let forwardBody = undefined;
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "string") forwardBody = req.body;
+    else if (Buffer.isBuffer(req.body)) forwardBody = req.body;
+    else forwardBody = JSON.stringify(req.body);
+  }
+
   const params = {
     method: req.method || "GET",
     headers: {
       ...(req.headers["content-type"] ? { "Content-Type": req.headers["content-type"] } : {}),
       "x-api-key": widget.key,
     },
-    body: req.body ?? undefined,
+    body: forwardBody,
   };
 
   const [status, contentType, data] = await httpProxy(url, params);
