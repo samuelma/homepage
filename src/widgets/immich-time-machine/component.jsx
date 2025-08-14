@@ -30,6 +30,15 @@ export default function ImmichTimeMachine({ service }) {
     () => ((widget.publicUrl || widget.url || "").toString().replace(/\/$/, "")),
     [widget.publicUrl, widget.url],
   );
+  const fit = (widget.fit || "cover").toLowerCase(); // "cover" | "contain"
+  const anchorClass =
+    fit === "contain"
+      ? "relative block rounded-md overflow-hidden grid place-items-center mx-auto"
+      : "relative block rounded-md overflow-hidden aspect-video grid place-items-center mx-auto";
+  const imgFitClass =
+    fit === "contain"
+      ? "w-auto h-auto max-w-full max-h-64 object-contain"
+      : "w-full h-full object-cover";
 
   const [state, setState] = useState({ loading: true, error: "", item: null, yearsAgo: null });
 
@@ -129,10 +138,10 @@ export default function ImmichTimeMachine({ service }) {
             }).toString()}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative block rounded-md overflow-hidden aspect-video grid place-items-center mx-auto"
+            className={anchorClass}
           >
             <img
-              className="w-full h-full object-cover object-center"
+              className={`${imgFitClass} object-center bg-black/50`}
               alt={yearsAgo ? `${yearsAgo} years ago` : "Asset"}
               src={`/api/services/proxy?${new URLSearchParams({
                 group: String(widget.service_group),

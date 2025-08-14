@@ -48,6 +48,7 @@ import homeassistant from "./homeassistant/widget";
 import homebox from "./homebox/widget";
 import homebridge from "./homebridge/widget";
 import immich from "./immich/widget";
+import immichFavorite from "./immich-favorite/widget";
 import immichTimeMachine from "./immich-time-machine/widget";
 import jackett from "./jackett/widget";
 import jdownloader from "./jdownloader/widget";
@@ -195,6 +196,7 @@ const widgets = {
   healthchecks,
   ical: calendar,
   immich,
+  immichFavorite,
   immichTimeMachine,
   jackett,
   jdownloader,

@@ -57,6 +57,7 @@ const components = {
   homebridge: dynamic(() => import("./homebridge/component")),
   healthchecks: dynamic(() => import("./healthchecks/component")),
   immich: dynamic(() => import("./immich/component")),
+  immichFavorite: dynamic(() => import("./immich-favorite/component")),
   immichTimeMachine: dynamic(() => import("./immich-time-machine/component")),
   jackett: dynamic(() => import("./jackett/component")),
   jdownloader: dynamic(() => import("./jdownloader/component")),

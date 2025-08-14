@@ -51,3 +51,25 @@ assetTypes- what assets to return (all, photos, videos)
 
 https://immich.app/docs/api/
 
+## ImmichFavorite
+
+This widget integrates with an immich instance through its API.
+
+Each time Homepage loads and the widget is shown, the widget randomly gets 1 asset marked as favorite from the immich library.
+
+Assets are searched in all albums and from all users. Clicking on it opens the asset in immich.
+
+Below the asset show a legend mentioning the date the asset was taken.
+
+### Settings and configurations
+
+These are the settings and configurations of the widget to be specified in the Homepage services.yaml when adding the widget.
+
+url- the immich instance url (required)
+key- the immich api key (required)
+ttl- cache in seconds (default 60 seconds)
+assetTypes- what assets to return (all, photos, videos)
+
+### Immich API Documentation
+
+https://immich.app/docs/api/
