@@ -26,6 +26,10 @@ export default function ImmichTimeMachine({ service }) {
   const ttl = Number.isInteger(widget.ttl) ? widget.ttl : 60;
   const assetTypesSetting = (widget.assetTypes || "all").toLowerCase();
   const types = useMemo(() => (assetTypesSetting === "photos" ? ["IMAGE"] : assetTypesSetting === "videos" ? ["VIDEO"] : ["IMAGE", "VIDEO"]), [assetTypesSetting]);
+  const publicBaseUrl = useMemo(
+    () => ((widget.publicUrl || widget.url || "").toString().replace(/\/$/, "")),
+    [widget.publicUrl, widget.url],
+  );
 
   const [state, setState] = useState({ loading: true, error: "", item: null, yearsAgo: null });
 
@@ -114,22 +118,34 @@ export default function ImmichTimeMachine({ service }) {
       {!error && loading && <div className="text-xs text-slate-400">Loading…</div>}
       {!error && !loading && !item && <div className="text-xs text-slate-400">No asset found</div>}
       {!error && !loading && item && (
-        <div className="relative rounded-md overflow-hidden">
-          {/* Thumbnail via proxy */}
-          <img
-            className="w-full h-full object-cover aspect-video"
-            alt={yearsAgo ? `${yearsAgo} years ago` : "Asset"}
-            src={`/api/services/proxy?${new URLSearchParams({
+        <div className="relative rounded-md overflow-hidden w-full">
+          <a
+            href={`/api/services/proxy?${new URLSearchParams({
               group: String(widget.service_group),
               service: String(widget.service_name),
               index: String(widget.index ?? 0),
-              endpoint: "assetThumb",
+              endpoint: "assetLink",
               segments: JSON.stringify({ id: item.id }),
             }).toString()}`}
-          />
-          <div className="absolute left-1.5 bottom-1.5 bg-black/60 text-white rounded-full px-2 py-0.5 text-[10px]">
-            {yearsAgo ? `${yearsAgo} years ago` : ""}
-          </div>
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative block rounded-md overflow-hidden aspect-video grid place-items-center mx-auto"
+          >
+            <img
+              className="w-full h-full object-cover object-center"
+              alt={yearsAgo ? `${yearsAgo} years ago` : "Asset"}
+              src={`/api/services/proxy?${new URLSearchParams({
+                group: String(widget.service_group),
+                service: String(widget.service_name),
+                index: String(widget.index ?? 0),
+                endpoint: "assetThumb",
+                segments: JSON.stringify({ id: item.id }),
+              }).toString()}`}
+            />
+            <div className="pointer-events-none absolute left-1.5 bottom-1.5 bg-black/60 text-white rounded-full px-2 py-0.5 text-[10px]">
+              {yearsAgo ? `${yearsAgo} years ago` : ""}
+            </div>
+          </a>
         </div>
       )}
     </Container>

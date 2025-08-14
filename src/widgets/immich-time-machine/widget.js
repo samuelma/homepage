@@ -15,6 +15,11 @@ const widget = {
       endpoint: "assets/{id}/thumbnail",
       segments: ["id"],
     },
+    assetLink: {
+      method: "GET",
+      endpoint: "assetLink",
+      segments: ["id"],
+    },
   },
 };
 

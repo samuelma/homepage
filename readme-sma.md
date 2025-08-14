@@ -50,3 +50,4 @@ assetTypes- what assets to return (all, photos, videos)
 ### Immich API Documentation
 
 https://immich.app/docs/api/
+

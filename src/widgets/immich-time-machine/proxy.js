@@ -10,6 +10,14 @@ export default async function immichTimeMachineProxy(req, res) {
   const widget = await getServiceWidget(group, service, index);
   if (!widget || !widgets[widget.type]?.api) return res.status(400).json({ error: "Invalid widget configuration" });
 
+  // Special endpoint to return a 302 to the public URL of the asset
+  if (endpoint === "assetLink") {
+    const url = (widget.publicUrl || widget.url || "").toString().replace(/\/$/, "");
+    const segments = req.query.segments ? JSON.parse(req.query.segments) : {};
+    if (!url || !segments.id) return res.status(400).json({ error: "Missing public url or id" });
+    return res.redirect(302, `${url}/photos/${segments.id}`);
+  }
+
   const url = new URL(formatApiCall(widgets[widget.type].api, { endpoint, ...widget }));
   // Ensure body is a string when forwarding
   let forwardBody = undefined;
